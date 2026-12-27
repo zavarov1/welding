@@ -159,15 +159,21 @@ section {
 
 .header-call {
   flex: 0 0 auto;
-  padding-inline: 18px;
-  white-space: nowrap;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 12px;
 }
 
 .header-call-icon {
-  display: none;
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 22px;
+  height: 22px;
   fill: currentColor;
+}
+
+.header-call-label {
+  display: none;
 }
 
 @media (max-width: 1180px) {
@@ -183,26 +189,6 @@ section {
     width: 46px;
     height: 46px;
     padding: 0;
-    font-size: 0;
-  }
-
-  .header-call::before {
-    content: "\260E";
-    display: block;
-    font-size: 21px;
-    line-height: 1;
-  }
-
-  .header-call:has(.header-call-icon)::before {
-    display: none;
-  }
-
-  .header-call-label {
-    display: none;
-  }
-
-  .header-call-icon {
-    display: block;
   }
 }
 
@@ -1147,7 +1133,10 @@ h3 {
   }
 
   .header-call {
-    display: none;
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
   }
 
   .header-inner {
