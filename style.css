@@ -183,6 +183,18 @@ section {
     width: 46px;
     height: 46px;
     padding: 0;
+    font-size: 0;
+  }
+
+  .header-call::before {
+    content: "\260E";
+    display: block;
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .header-call:has(.header-call-icon)::before {
+    display: none;
   }
 
   .header-call-label {
