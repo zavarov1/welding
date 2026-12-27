@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('.messenger-links')) {
+    const messengerLinks = document.createElement('div');
+    messengerLinks.className = 'messenger-links';
+    messengerLinks.setAttribute('aria-label', 'Messengers');
+    messengerLinks.innerHTML = `
+      <a class="messenger-link messenger-link--telegram" href="tg://resolve?phone=380938579473" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 18.9 20c-.2 1.1-1.1 1.3-2 .7l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.6-8.7c.4-.4-.1-.6-.7-.2L5.8 13.2l-5.1-1.6c-1.1-.3-1.1-1.1.2-1.6L20 2.1c.9-.3 1.7.2 1.5 1.1Z"/></svg></a>
+      <a class="messenger-link messenger-link--viber" href="viber://chat?number=%2B380938579473" target="_blank" rel="noopener noreferrer" aria-label="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 3 5.2 3 10.1c0 4.2 2.6 7.1 6.3 8.1l.1 2.8c0 .7.8 1.1 1.3.7l2.6-2.1c4.9-.2 7.7-3.7 7.7-9.6C21 5.3 17.3 2 12 2Z"/></svg></a>
+      <a class="messenger-link messenger-link--whatsapp" href="https://wa.me/380938579473" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.3 17.2L.8 22.8l5.7-1.5A11.5 11.5 0 0 0 20.5 3.5ZM12 20.2c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.4.9.9-3.3-.2-.4A9 9 0 1 1 12 20.2Z"/></svg></a>`;
+    document.body.appendChild(messengerLinks);
+  }
+
   const header = document.getElementById('header');
   const nav = document.getElementById('mainNav');
   let burger = document.getElementById('burger');
@@ -194,8 +205,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  const worksDataPl = [
+    { id: 1, title: 'Kratownica stalowa dla obiektu przemysłowego', summary: 'Produkcja i montaż kratownicy dla hali produkcyjnej.', image: '/assets/images/work-farm.svg', alt: 'Kratownica stalowa', type: 'Kratownica stalowa', description: 'Zaprojektowano i wykonano kratownicę dla obiektu przemysłowego w Kijowie.', details: 'Termin: 18 dni. Zakres: przygotowanie węzłów, spawanie, zabezpieczenie antykorozyjne i montaż.' },
+    { id: 2, title: 'Konstrukcja hali', summary: 'Spawanie i montaż konstrukcji stalowej hali.', image: '/assets/images/work-hangar.svg', alt: 'Konstrukcja metalowej hali', type: 'Konstrukcja hali', description: 'Wykonano konstrukcję hali z kontrolą tolerancji montażowych i geometrii.', details: 'Termin: 24 dni.' },
+    { id: 3, title: 'Schody i balustrada stalowa', summary: 'Wyprodukowano i zamontowano schody stalowe z balustradą.', image: '/assets/images/work-beams.svg', alt: 'Schody i balustrada stalowa', type: 'Schody i balustrada', description: 'Wykonano i zamontowano schody oraz balustradę dla obiektu mieszkaniowego.', details: 'Termin: 12 dni.' },
+    { id: 4, title: 'Wiata i elementy nośne', summary: 'Konstrukcja wiaty z elementami łukowymi i ochroną antykorozyjną.', image: '/assets/images/work-canopy.svg', alt: 'Wiata stalowa', type: 'Wiata i podpory', description: 'Wykonano konstrukcję wiaty dla użytkowania na zewnątrz.', details: 'Termin: 10 dni.' },
+    { id: 5, title: 'Nietypowa konstrukcja spawana', summary: 'Produkcja konstrukcji spawanej według wymagań klienta.', image: '/assets/images/work-custom.svg', alt: 'Nietypowa konstrukcja spawana', type: 'Zamówienie indywidualne', description: 'Wykonano konstrukcję spawaną według warunków eksploatacji klienta.', details: 'Termin: 9 dni.' }
+  ];
+
   const currentLang = document.documentElement.lang || 'uk';
-  const worksData = currentLang.startsWith('en') ? worksDataEn : worksDataUa;
+  const worksData = currentLang.startsWith('en') ? worksDataEn : currentLang.startsWith('pl') ? worksDataPl : worksDataUa;
 
   const worksGrid = document.getElementById('worksGrid');
 
