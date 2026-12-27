@@ -1,7 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
-  const burger = document.getElementById('burger');
   const nav = document.getElementById('mainNav');
+  let burger = document.getElementById('burger');
+
+  if (!burger && nav) {
+    burger = document.createElement('button');
+    burger.id = 'burger';
+    burger.className = 'burger';
+    burger.type = 'button';
+    burger.setAttribute('aria-label', 'Відкрити меню');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-controls', 'mainNav');
+    burger.innerHTML = '<span></span><span></span><span></span>';
+    nav.parentElement.insertBefore(burger, nav);
+  }
 
   function updateHeaderState() {
     if (!header) {
