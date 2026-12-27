@@ -235,7 +235,7 @@ section {
   justify-content: center;
   gap: 8px;
   border-radius: 12px;
-  padding: 12px 22px;
+  padding: 12px 3px;
   font-weight: 700;
   border: 1px solid transparent;
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
