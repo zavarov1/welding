@@ -93,7 +93,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
 }
 
 .logo {
@@ -155,6 +155,43 @@ section {
 .lang-link.active {
   background: rgba(255, 255, 255, 0.15);
   color: #ffffff;
+}
+
+.header-call {
+  flex: 0 0 auto;
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+
+.header-call-icon {
+  display: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media (max-width: 1180px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .nav ul {
+    gap: 14px;
+  }
+
+  .header-call {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+  }
+
+  .header-call-label {
+    display: none;
+  }
+
+  .header-call-icon {
+    display: block;
+  }
 }
 
 .burger {
